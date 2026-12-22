@@ -11,6 +11,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-22"
 license: MIT
+doi: "10.5281/zenodo.25518146"
 repository-code: "https://github.com/shiwei-math/clifford-minor-inequalities-marcus-oliveira"
 keywords:
   - Clifford algebras
@@ -19,6 +20,7 @@ keywords:
   - normal matrices
   - convex hulls
   - exact arithmetic
+  - Lean 4
 preferred-citation:
   type: unpublished
   title: "Clifford Minor Inequalities, Eriksson's Conjectures, and the Marcus--de Oliveira Conjecture"
@@ -32,4 +34,5 @@ preferred-citation:
   month: 12
   date-released: "2026-12-22"
   version: "1.0.0"
+  doi: "10.5281/zenodo.25518146"
   notes: "Manuscript dated December 22, 2026."

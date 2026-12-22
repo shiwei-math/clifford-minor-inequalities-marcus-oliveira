@@ -4,7 +4,7 @@
 
 [ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X) | [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) | December 22, 2026
 
-[Read the paper](main.pdf) | [LaTeX source](main.tex) | [Exact verifier](verify_certificates.py) | [Citation](CITATION.cff)
+[Read the paper](main.pdf) | [LaTeX source](main.tex) | [Exact verifier](verify_certificates.py) | [Citation](CITATION.cff) | [Lean 4 certificate](lean/LEAN_SCOPE.md) | [Zenodo DOI 10.5281/zenodo.25518146](https://doi.org/10.5281/zenodo.25518146)
 
 Five squared second minors have sum at most one on every real orthogonal
 matrix, yet attain **27/25** on a unitary of order five. This disproves
@@ -62,6 +62,10 @@ on all permutations, and a seed in increasing zero-value order.
 | `python -O verify_certificates.py` | 1 | Assertions disabled. |
 | `python -B verify_certificates.py --mutate` | 1 | A single column complement breaks the parity assertion. |
 | `python -B verify_certificates.py --bad-option` | 2 | Unknown option. |
+
+## Lean 4.34.1 formalization
+
+The subdirectory [`lean/`](lean/LEAN_SCOPE.md) contains a self-contained Lean 4.34.1 formalization (19 Lean modules, 142 kernel-checked public theorems, zero `sorry`, standard axioms `propext`, `Classical.choice`, and `Quot.sound` only, checked by `lake env lean CheckAxioms.lean` and `lake env leanchecker --fresh CliffordMarcusOliveira`). It formalizes the all-dimension real Clifford odd-intersection minor lemma, the all-$n\ge 5$ disproof of Eriksson's Conjecture 6.1 and Petkov's Remark 6.1(ii), the exact $S_6$ census and signed-transfer identity $F+4T_6=5$ proving Eriksson's Conjecture 6.2 ($\min_{O(6)} F=1$, $\max_{U(6)} T_6=5/4$), and the sharp unitary interval $27/25 \le \max_{U(5)} W \le 5/4 - 1/648$.
 
 ## Build the paper
 
