@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using the results or exact certificates."
+type: software
+title: "Clifford Minor Inequalities, Eriksson's Conjectures, and the Marcus--de Oliveira Conjecture"
+authors:
+  - family-names: Chen
+    given-names: Shiwei
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/shiwei-math/clifford-minor-inequalities-marcus-oliveira"
+keywords:
+  - Clifford algebras
+  - squared minors
+  - Marcus-de Oliveira conjecture
+  - normal matrices
+  - convex hulls
+  - exact arithmetic
+preferred-citation:
+  type: unpublished
+  title: "Clifford Minor Inequalities, Eriksson's Conjectures, and the Marcus--de Oliveira Conjecture"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  date-released: "2026-12-22"
+  version: "1.0.0"
+  notes: "Manuscript dated December 22, 2026."

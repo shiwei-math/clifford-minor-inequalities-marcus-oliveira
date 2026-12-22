@@ -1,0 +1,1690 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Clifford Minor Inequalities, Eriksson's Conjectures, and the Marcus--de Oliveira Conjecture},
+  pdfauthor={Shiwei Chen}}
+\textwidth=34pc
+\textheight=56pc
+\calclayout
+\raggedbottom
+\emergencystretch=1.5em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\UU}{\mathrm U}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\ev}[2]{[#1{:}#2]}
+\newcommand{\tri}{T_6}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cay}{\mathcal C}
+\newcommand{\file}{\texttt{verify\_certificates.py}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\vect}{vec}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\ima}{Im}
+
+\title[Clifford minor inequalities and determinant convexity]
+{Clifford Minor Inequalities, Eriksson's Conjectures, and the Marcus--de Oliveira Conjecture}
+\author{Shiwei Chen}
+\address{Nanjing Tech University, Nanjing 211816, China}
+\email{zabc@njtech.edu.cn}
+\renewcommand{\urladdrname}{\textit{ORCID}}
+\urladdr{\href{https://orcid.org/0009-0001-2523-700X}{0009-0001-2523-700X}}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 15A15; Secondary 15A18, 15B57, 15A66, 52A20}
+\keywords{Squared minors, Clifford algebra, normal matrices, determinantal conjecture, convex hulls}
+
+\begin{document}
+\begin{abstract}
+Five squared second minors separate the unitary group of order five
+from the convex hull of real orthogonal minor data. Their sum is at
+most one over the reals and attains $27/25$ over the complex numbers.
+The real inequality follows from anticommuting operators on a Clifford
+algebra. Applied to ten third minors in order six, the same argument
+gives the exact orthogonal minimum of the sum over Tao's 45 zero
+positions. This disproves Eriksson's Conjecture 6.1 and proves
+Conjecture 6.2. We classify the maximal tests of this kind in order
+five. Two of the resulting unitary inequalities establish the
+Marcus--de Oliveira inclusion on an open set of spectra where
+minor nonnegativity and two-row Laplace bounds are insufficient.
+We also give a criterion for one-sided permutation weights, a
+polynomial formulation for two variable eigenvalues, and an explicit
+stability radius for independent conjugate splittings of real spectra.
+\end{abstract}
+\maketitle
+
+\section{Three convexity questions}\label{intro}
+
+Let $a,b\in\C^n$, let $D_a=\diag(a)$, and write
+\[
+ f_U(a,b)=\det(D_a+UD_bU^*),\qquad
+ z_p(a,b)=\prod_{i=0}^{n-1}(a_i+b_{p(i)}).
+\]
+The conjecture of Marcus and de Oliveira \cite{Marcus,Oliveira} asks whether
+\begin{equation}\label{mdo}
+ f_U(a,b)\in\conv\{z_p(a,b):p\in S_n\}
+ \qquad (U\in\UU(n)).
+\end{equation}
+Here $U$ is the transition between orthonormal eigenbases of the two
+normal summands. We use permutations from rows to columns. For
+$|I|=|J|$ put
+\[
+ m_{I,J}(U)=|\det U[I,J]|^2,\qquad P_{I,J}(p)=\one_{\{p(I)=J\}}.
+\]
+Thus $P(p)$ is the full table $m$ of a permutation matrix. We include
+the empty minor, equal to one. Two stronger questions concern the hulls
+\[
+ \M_n=\conv\{P(p):p\in S_n\},\qquad
+ \mathcal R_n=\conv\{m(O):O\in\OO(n)\}.
+\]
+Membership in $\M_n$ gives a single probability vector representing
+$f_U$ for \emph{all} $a,b$ at once. Membership in $\mathcal R_n$,
+called orthogonal lifting, would reduce \eqref{mdo} to real transition
+matrices. The implication in each case is immediate from the expansion
+below.
+
+Drury \cite{Drury} showed that the first membership can fail in order
+four. Zheng \cite[Theorems 1.1 and 1.2]{Zheng} gives an order-four
+proof of \eqref{mdo} using a lift to two orthogonal matrices.
+Eriksson \cite[Theorem 1.2]{Eriksson} used Tao's matrix to rule out
+orthogonal lifting for $n\ge6$. The remaining order is the subject of
+\cite[Conjecture 6.1, p.~12]{Eriksson} and the question in
+\cite[Remark 6.1(ii), p.~20]{Petkov}. Part (i) of that remark concerns
+three-outcome positive operator valued measures; Heddon \cite{Heddon}
+treats its $k=4$ case.
+
+\begin{theorem}\label{main}
+For every $n\ge5$ there is a unitary matrix with no vanishing minors
+whose table is outside $\mathcal R_n$. Five second minors suffice to
+separate it. For the set of 45 zero second minors of Tao's matrix
+in \cite[Definition 1.1, p.~3]{Eriksson}, the corresponding sum of
+squared moduli has minimum one on $\OO(6)$.
+\end{theorem}
+
+The first conclusion disproves Eriksson's Conjecture 6.1 and the
+second proves his Conjecture 6.2 \cite[p.~12]{Eriksson}. The proof occupies Sections~\ref{clifford}
+and~\ref{tao}. It turns a parity condition on index sets into
+orthogonality in a larger real space. In order five the condition
+gives eleven types of maximal inequality. Only one distinguishes
+the real and complex groups. Two others give the determinant
+inclusion for every unitary on an open set of simple spectra
+(Theorem~\ref{polygon}). Neither spectrum lies on a circle or a line,
+the hypothesis of Huang's general theorem \cite[Theorem 1.1]{Huang}.
+
+Two distinctions will be important. First, changing the quantifiers on
+the weights changes the problem. Sections~\ref{harmonic}--\ref{poly}
+treat weights common to all $b$ for fixed $a$, and then weights
+depending polynomially on one of two variable eigenvalues. Second, a
+pair of real normal matrices generally has a \emph{complex} transition
+matrix. Asiryan \cite[Theorems 1 and 2]{Asiryan} proves \eqref{mdo} in
+real normal order four and obtains common minor weights when at least
+one eigenvalue is nonreal. In order five we give open sets of real
+frames for which common weights fail but one-sided weights exist.
+Section~\ref{stable} proves \eqref{mdo} for real normal pairs in every
+order under independent small conjugate splittings.
+
+\subsection{Signed transfer}
+We index from zero, order subsets of a fixed size and permutations
+lexicographically, and write $a_I=\prod_{i\in I}a_i$.
+
+\begin{lemma}\label{transfer}
+Every affine identity in the minor table valid on permutations
+holds on $\UU(n)$. More precisely, the real numbers
+\[
+ d_p=\re\left(\sgn(p)\prod_i U_{i,p(i)}\,\overline{\det U}\right)
+\]
+satisfy $\sum_p d_p=1$, $m(U)=\sum_p d_p P(p)$ and
+\begin{equation}\label{cbin}
+ f_U(a,b)=\sum_{|I|=|J|}a_{I^c}b_J m_{I,J}(U)
+          =\sum_p d_p z_p(a,b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Grouping the Leibniz expansion by $p(I)=J$ gives the partial sum
+\[
+ (-1)^{\sum I+\sum J}\det U[I,J]\det U[I^c,J^c].
+\]
+Jacobi's complementary minor formula with $U^{-1}=U^*$ turns this
+into $\det U\,m_{I,J}(U)$. Take the empty event for the mass.
+Expansion along the diagonal of $D_a$ followed by Cauchy--Binet
+gives the first equality of \eqref{cbin}; transfer gives the second.
+\end{proof}
+
+The $d_p$ can have either sign. In particular, transfer applies to
+an inequality only after one has found a suitable identity for its
+slack. Conversely, if a probability vector works for all spectra,
+comparison of the distinct monomials in \eqref{cbin} recovers every
+minor. Throughout, finite certificates are specified by their supports
+and exact equations. The ancillary program \file{} checks them using
+integer and rational arithmetic.
+
+\section{An odd-intersection inequality}\label{clifford}
+
+\begin{lemma}\label{odd}
+Suppose $|I_s|=|J_s|=k_s$, where the sizes may vary. If
+\begin{equation}\label{parity}
+ |I_s\cap I_t|+|J_s\cap J_t|\equiv1\pmod 2 \qquad(s\ne t),
+\end{equation}
+then $\sum_s m_{I_s,J_s}(O)\le1$ for every $O\in\OO(n)$.
+\end{lemma}
+\begin{proof}
+In the real Clifford algebra with $e_i^2=1$ and
+$e_ie_j=-e_je_i$ for $i\ne j$, give the increasing words $e_I$
+the structure of an orthonormal basis. Left multiplication by a unit
+vector is a symmetric involution: the generator matrices are symmetric
+signed permutations and the Clifford relations give the square.
+The same is true on the right.
+
+Factor $O$ into $d$ hyperplane reflections, by mapping one basis vector
+to its image and proceeding in the orthogonal complement. If $q$ is
+the corresponding product of unit normals, then $\norm q=1$ and on
+vectors
+\[
+ qxq^{-1}=(-1)^d Ox=(\det O)Ox,
+\]
+since $vxv=2(v,x)v-x$ for a unit vector $v$. Define
+$B_s x=e_{I_s}x e_{J_s}^{-1}$. Both word factors square to
+$(-1)^{k_s(k_s-1)/2}$, so $B_s$ is an orthogonal involution.
+Commuting two such maps has sign with exponent
+$2k_sk_t-|I_s\cap I_t|-|J_s\cap J_t|$; reversing the order on the
+right does not change this parity. Thus $B_sB_t$ is skew-symmetric
+for $s\ne t$, and the $B_sq$ are orthonormal.
+
+Right multiplication by $e_{J_s}q^{-1}$ gives
+\[
+ (q,B_sq)=(qe_{J_s}q^{-1},e_{I_s})
+          =(\det O)^{k_s}\det O[I_s,J_s].
+\]
+Indeed the images of distinct generators are mutually orthogonal, so
+their product equals its antisymmetrization, the exterior product.
+Bessel's inequality proves the result for both determinant signs.
+\end{proof}
+
+Label five coordinates by $\FF_5$ and set
+\begin{equation}\label{defw}
+ L_k=\{k-1,k+1\},\qquad R_k=\{k-2,k+2\},\qquad
+ W(U)=\sum_{k\in\FF_5}m_{L_k,R_k}(U).
+\end{equation}
+For distinct centers the $L$-pairs meet once for differences $\pm2$
+and the $R$-pairs meet once for differences $\pm1$, with no other
+intersections. Hence $W(O)\le1$ in every order $n\ge5$. In order five,
+each of the five events occurs on $2!3!$ permutations, and no two
+coincide on a permutation. Thus 60 give one and 60 give zero.
+
+Let $J$ now denote the all-ones matrix of order five. Write
+$D_{ij}=\chi(i-j)$ for the quadratic character of $\FF_5$ extended by
+$\chi(0)=0$. The first row of $D$ is $(0,1,-1,-1,1)$ and
+$D^2=5I-J$, $DJ=0$. For $r>0$ put
+\begin{equation}\label{curve}
+ V_r=I+x(J-5I)+\ii rxD,\qquad x=\frac{2}{5+r^2}.
+\end{equation}
+It fixes the constant vector and is unitary on its perpendicular
+because $(1-5x)^2+5r^2x^2=1$. The five selected determinants are
+$\pm((x+\ii rx)^2-(x-\ii rx)^2)=\pm4\ii rx^2$. Therefore
+\[
+ W(V_r)=\frac{1280r^2}{(5+r^2)^4},\qquad
+ \frac{d}{dr}W(V_r)=\frac{2560r(5-3r^2)}{(5+r^2)^5}.
+\]
+The maximum on this curve is
+\begin{equation}\label{star}
+ W(V_*)=\frac{27}{25},\qquad
+ V_*=V_{\sqrt{5/3}}=\frac{3J-5I+\ii\sqrt{15}D}{10}.
+\end{equation}
+The same five events separate $V_*\oplus I_{n-5}$ from the entire
+orthogonal hull. Each minor is real analytic on the connected unitary
+group and nonzero at some permutation. Hence matrices with all minors
+nonzero form a dense open set. A short analytic unitary path to any
+such nearby matrix retains the strict gap and has full support for
+all sufficiently small positive parameters. This proves the first
+part of Theorem~\ref{main}.
+
+\section{The exact minimum at Tao's zero positions}\label{tao}
+
+Adjoin $\infty=5$ to $\FF_5$ and put $A^+=A\cup\{\infty\}$. Define
+\begin{equation}\label{triples}
+ \tri(U)=\sum_{k\in\FF_5}
+ \left(m_{L_k^+,R_k^+}(U)+m_{R_k^+,R_k\cup\{k\}}(U)\right).
+\end{equation}
+Use the exponent array $e_{ij}=\chi(i-j)\bmod 3$ on finite indices
+and zero in the last row and column. With $\omega=e^{2\pi\ii/3}$,
+Tao's matrix \cite{Tao} is $S=(\omega^{e_{ij}}/\sqrt6)$. Simultaneous
+ordering by $(5,0,1,4,3,2)$ gives exactly \cite[(4)]{Eriksson}.
+The differences of two distinct rows of $e$ take each residue twice.
+Thus $S$ is unitary and the zero second minors occur at
+\[
+ \mathcal Z=\{(ij,ab):i<j,\ a<b,\ e_{ia}+e_{jb}=e_{ib}+e_{ja}
+                                    \pmod3\}.
+\]
+Here $ij$ denotes $\{i,j\}$. There are $15\cdot3=45$ positions.
+Write $F(U)=\sum_{(I,J)\in\mathcal Z}m_{I,J}(U)$.
+
+\begin{theorem}\label{taothm}
+On $\UU(6)$ one has $F+4\tri=5$. In particular,
+\[
+ \min_{\OO(6)}F=1,\qquad
+ \max_{\OO(6)}\tri=1,\qquad
+ \max_{\UU(6)}\tri=\frac54.
+\]
+\end{theorem}
+\begin{proof}
+The intersection sum of any two triples in \eqref{triples} is three.
+For two first terms this follows from \eqref{defw}. For two second
+terms the counts are $(2,1)$ or $(1,2)$ for differences $\pm1$ or
+$\pm2$, respectively. Across the two types they are $(1,2)$ at equal
+centers and $(2,1)$ otherwise. Lemma~\ref{odd} gives the real bound.
+
+For clarity, the complete finite calculation of the identity is
+\[
+\begin{array}{c|rr}
+ (F(p),\tri(p)) &(1,1)&(5,0)\\ \midrule
+ \#p&360&360 .
+\end{array}
+\]
+To reproduce it, run through the ordered lists of six distinct labels.
+For each list $p$ count the 15 pairs $i<j$ satisfying
+$e_{i,p(i)}+e_{j,p(j)}=e_{i,p(j)}+e_{j,p(i)}$ modulo three, and
+separately count the ten events $p(I)=J$ in \eqref{triples}.
+These are the two counters in \texttt{tao}. Since $360+360=6!$,
+Lemma~\ref{transfer} gives the identity. The permutations attain both
+real extrema claimed. Over the complex numbers $F\ge0$ and $F(S)=0$.
+Equivalently, in each of the ten rectangles the row differences take
+all three residues once, so its Gram matrix is $I_3/2$ and the ten
+squared determinants sum to $10/8$.
+\end{proof}
+
+This finishes Theorem~\ref{main}. In the notation of
+\cite[Theorem 1.3, (6)]{Eriksson}, for $A\in\SU(4)$ the double cover
+$\pi$ gives $F(\pi(A))=5-2\norm{\Pi_{10}\vect(\Sym^2 A)}_F^2$.
+Multiplying $A$ by a unit scalar leaves that norm unchanged, and
+a row sign corrects either determinant sign in order six. We obtain
+the equivalent sharp bound
+\[
+ \max_{A\in\UU(4)}\norm{\Pi_{10}\vect(\Sym^2 A)}_F^2=2.
+\]
+
+\subsection{Contractions and a split column}
+The upper bound $5/4$ for \eqref{triples} holds on every complex
+$6$-by-$6$ contraction. In a singular value decomposition fix the
+unitary factors and vary the diagonal in the unit polydisc. The vector
+of the ten determinants is holomorphic. At any given point a norm-one
+linear functional attains its norm there; the scalar maximum modulus
+principle puts an upper bound on that value by the maximum on the
+distinguished torus. There the matrix is unitary. Every six-row,
+six-column corner of a unitary is a contraction, and padding $S$
+shows sharpness for $n\ge6$. The real bound one follows directly
+from Lemma~\ref{odd} for orthogonal corners, and for real contractions
+by orthogonal dilation. The identity involving $F$ is specific to
+order six.
+
+There is also a sharp eleven-term inequality. In \eqref{triples}
+retain the first term at $k=0$ and simultaneously complement both
+sets of every other event using column $5$, within the six labels.
+Adjoin a copy of the retained event with column $5$ replaced by $6$.
+Double complementation preserves parity and, in order six, minor
+modulus. The new term meets its original in $3+2$ labels and meets
+every other term just as the original does. The real bound remains
+one. Rotate columns $5,6$ unitarily to annul the new determinant:
+the two determinants transform as a two-vector and the other nine
+are unchanged. Apply the contraction bound to the six remaining
+columns. A padded Tao matrix with a nontrivial rotation of those two
+columns attains $5/4$ with both split terms positive.
+
+\begin{prop}\label{strict}
+The order-five maximum satisfies
+\[
+ \frac{27}{25}\ \le\ \max_{V\in\UU(5)}W(V)\
+                 \le\ \frac54-\frac1{648}.
+\]
+\end{prop}
+\begin{proof}
+We have $\tri(V\oplus1)=W(V)$. There is a matching in $V$ using
+entries of modulus at least $1/3$: otherwise by Hall's theorem some
+$s$ rows have at most $s-1$ neighbors. Outside $s-1$ columns
+containing those neighbors, these rows send mass at least one into
+$s(6-s)\le9$ entries of squared modulus strictly below $1/9$.
+
+A fixed point $i$ gives the term $m_{i5,i5}=|V_{ii}|^2\ge1/9$
+in $F(V\oplus1)$. Otherwise the matching has an odd cycle of length
+three or five. It contains consecutive arrows $j\to i\to k$ with
+$j+k=2i$ in $\FF_5$. Indeed, in their absence successive differences
+have ratio neither $1$ nor $-1$, forcing their quadratic characters to
+alternate around the odd cycle. The exponent rule places both
+$(i5,i5)$ and $(ji,ik)$ in $\mathcal Z$. Thus
+\[
+ F(V\oplus1)\ge |V_{ii}|^2+|V_{ji}V_{ik}-V_{ii}V_{jk}|^2
+             \ge \tfrac12|V_{ji}V_{ik}|^2\ge\tfrac1{162}.
+\]
+Apply Theorem~\ref{taothm} and \eqref{star}.
+\end{proof}
+The exact maximum of $W$ on $\UU(5)$ remains open.
+
+\section{The eleven families in order five}\label{orbits}
+
+Write $\ev{I}{J}=m_{I,J}$, suppressing commas inside a set. We
+identify an event with its simultaneous complement: the modulus is
+unchanged by Jacobi's formula, and the intersection sum with a second
+event of size $k$ changes from $s$ to $2k-s$. Discard the isolated
+constant event. A family is maximal if no further event can be added
+while preserving \eqref{parity}.
+
+\begin{theorem}\label{classification}
+In order five there are $17\,200$ maximal families, in eleven orbits
+under independent row and column permutations and transposition.
+Only orbit 10 in Table~\ref{families} gives an inequality that fails
+on $\UU(5)$.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{Maximal families modulo simultaneous complementation.
+Each token $I{:}J$ is one event.}\label{families}
+\centering\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Orbit&Size&Representative\\ \midrule
+0&10&\texttt{0:0 0:1 0:2 0:3 0:4}\\
+1&100&\texttt{0:0 0:1 0:2 01:34 02:34 03:34 04:34}\\
+2&400&\texttt{0:0 0:1 01:23 01:24 01:34 12:01 13:01 14:01}\\
+3&1800&\texttt{0:0 0:1 01:23 12:01 02:23}\\
+4&400&\texttt{0:0 0:1 12:01 23:01 13:01}\\
+5&7200&\texttt{0:0 01:12 01:13 23:01 14:04}\\
+6&1200&\texttt{0:0 01:12 02:34 03:12 04:12}\\
+7&450&\texttt{0:0 01:12 02:34 03:12 04:34 13:03 13:04 24:01 24:02}\\
+8&600&\texttt{01:01 01:02 02:34 12:34 01:12}\\
+9&3600&\texttt{01:01 01:02 02:34 23:12 03:34}\\
+10&1440&$W$ from \eqref{defw}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+The graph has 25 single and 100 pair events; adjacency is
+\eqref{parity}. For the enumeration maintain a clique $C$ and split
+its remaining common neighbors into candidates $A$ and previously
+processed vertices $B$. Start with all vertices in $A$. For each
+$v\in A$ in turn remove $v$ from $A$, recurse on
+\[
+ (C\cup\{v\},\, A\cap N(v),\, B\cap N(v)),
+\]
+then add $v$ to $B$. Output $C$ exactly when $A=B=\varnothing$.
+The first selected vertex in each extension determines its branch;
+$B$ rules out an extension by an earlier vertex. Thus every maximal
+clique occurs once. The routine \texttt{classification} obtains
+$17\,200$ distinct masks. For each representative it forms the
+images under all $2(5!)^2$ symmetries, removes the distinct masks of
+that orbit and checks that they were all present. The table records
+the counts; none remain.
+
+On permutations the sums in orbits $0,1,2,7$ equal one. In four
+further cases the slack is the sum of the following events:
+\[
+\begin{array}{r@{\quad}l}
+4 & \texttt{14:01 24:01 34:01}\\
+6 & \texttt{01:34 02:12 03:34 04:34}\\
+8 & \texttt{01:34 03:34 04:34 13:34 14:34}\\
+9 & \texttt{01:12 12:34 13:34 23:01 23:02}.
+\end{array}
+\]
+These identities follow by checking the 120 assignments in each row.
+Lemma~\ref{transfer} proves the eight unitary inequalities. Orbit 10
+fails by \eqref{star}. We treat the two remaining orbits directly.
+
+\medskip\noindent\textit{Orbit 3: projection of bivectors.}
+Let $u,v,w$ be the first three rows, viewed as vectors with the
+Hermitian inner product linear in the second variable. Let $P$ be
+projection onto $\Span\{v,w\}$ and set
+\[
+ A=1-|u_0|^2-|u_1|^2,\quad
+ z=\overline{u_2}e_3-\overline{u_3}e_2,\quad
+ B=\norm z^2\le A,\quad D_0=\norm{Pz}^2 .
+\]
+Then $z\perp u$ and $D_0=\ev{01}{23}+\ev{02}{23}$.
+For $B>0$ the squared length of the projection of $v\wedge w$
+onto $\Lambda^2 z^\perp$ is $1-D_0/B$, by the Gram determinant
+of the two projected vectors. Similarly the squared projection of
+$e_0\wedge e_1$ onto $\Lambda^2 u^\perp$ is $A$. The projections
+commute since $u\perp z$, and each bivector already lies in the
+other projection space. Projecting both onto the intersection and
+applying Cauchy--Schwarz gives
+\[
+ \ev{12}{01}\le A(1-D_0/B)\le A-D_0.
+\]
+When $B=0$, $D_0=0$ and the second projection alone suffices.
+
+\medskip\noindent\textit{Orbit 5: two restricted linear forms.}
+Write columns $0,1,4$ in row order $1,4,0,2,3$ as
+\[
+ x=(a,d,g,x'),\quad y=(b,e,h,y'),\quad z=(c,f,j,z').
+\]
+On $\Span\{x,y\}^\perp$ consider the linear forms
+$u(z)=af-dc$ and $v(z)=bj-hc$. Their squared norms and squared
+mutual inner product are
+\[
+ U=|a|^2+|d|^2-|ae-bd|^2,\quad
+ V=|b|^2+|h|^2-|ah-bg|^2,\quad H=|dh|^2.
+\]
+Indeed, before restriction $u(x)=v(y)=0$, so projecting out $x,y$
+does not change the mutual inner product. Put
+$\lambda=|dh-eg|^2-|e|^2$. The desired slack is
+\begin{equation}\label{root}
+ U-|u(z)|^2+|v(z)|^2-\lambda.
+\end{equation}
+For example, expanding this expression gives
+\[
+ \ev{1}{0}+\ev{4}{0}+\ev{4}{1}+\ev{01}{14}
+ -\ev{04}{01}-\ev{14}{01}-\ev{14}{04}.
+\]
+Equality to the slack is an incidence identity, checked on all
+permutations and transferred by Lemma~\ref{transfer}.
+
+The largest eigenvalue of $u^*u-v^*v$ is the larger root of
+$s^2-(U-V)s+H-UV=0$, by its trace and the two-vector Gram
+determinant. This includes the zero root in the dependent case.
+It follows by setting $t=U-s$ that the first three terms of
+\eqref{root} are at least the smaller root of
+$t^2-(U+V)t+H=0$. If $\lambda\le0$ this suffices. Otherwise
+$1-|g|^2>0$ and
+\[
+ H-(1-|g|^2)\lambda
+   =\big|(1-|g|^2)e+dh\bar g\big|^2 .
+\]
+Both $|d|$ and $|h|$ are at most $\sqrt{1-|g|^2}$, by the column
+and row norms. Thus $\lambda\le H/(1-|g|^2)\le\sqrt H\le(U+V)/2$.
+Moreover
+\[
+ U+V-\lambda=1-|g|^2-\norm{x'\wedge y'}^2,
+\]
+as follows by expanding the Gram determinant of the tails using
+$x^*y=0$ and $\norm x=\norm y=1$. Consequently
+$\lambda(U+V-\lambda)\le H$. On the left of the quadratic's
+midpoint this places $\lambda$ at or below its smaller root.
+This proves \eqref{root} nonnegative.
+\end{proof}
+
+\section{A spectral polygon beyond incidence inequalities}\label{spectral}
+
+One can use the two unitary inequalities without representing a
+whole minor table. It suffices to represent a short list of linear
+functionals, one for each edge of the permutation polygon.
+
+\begin{theorem}\label{polygon}
+For every $U\in\UU(5)$, inclusion \eqref{mdo} holds at
+\begin{equation*}\tag{E}\label{example}
+ \begin{aligned}
+ a&=(5-\ii,5+\ii,-1+3\ii,-1-3\ii,-3),\\
+ b&=(3-\ii,3+\ii,-1-\ii,-1+\ii,0),
+ \end{aligned}
+\end{equation*}
+and on an open neighborhood in $\C^5\times\C^5$. Both spectra
+are simple and neither lies on a generalized circle.
+\end{theorem}
+\begin{proof}
+The circles through the two conjugate pairs have centers $4/3$ and
+$1$, respectively, and miss the corresponding singletons. Write
+$p_j$ for permutation number $j$, $z_j=z_{p_j}(a,b)$. The positively
+oriented boundary, given by vertex labels, is
+\begin{equation}\label{cycle}
+ 4,\ 2,\ 3,\ 106,\ 46,\ 38,\ 39,\ 53,\ 48,\ 96,\ 18 .
+\end{equation}
+Indeed for each consecutive pair, including the closing edge, the
+vector
+\[
+ h^{kl}_j=\ima\big((z_j-z_k)\overline{(z_l-z_k)}\big)
+\]
+vanishes at $k,l$ and is strictly positive elsewhere. We will write
+each such vector as a positive combination of 40 vectors that
+are nonnegative under signed transfer to every unitary.
+
+Number the 100 pair events $0,\ldots,99$ in row-major order, followed
+by the 25 single events $100,\ldots,124$. A code $t$ stands for the
+column $(P_t(p_j))_{j=0}^{119}$. A five-tuple stands for one minus
+the sum of its columns. Every tuple used is in orbit 3 or 5 of
+Table~\ref{families}. Let $A_{kl}$ be the $120$-by-$40$ matrix of
+the indicated columns, in the order given in \texttt{BASES} in
+\file{}. Table~\ref{bases} gives the exact computation: in each row
+$A_{kl}c=h^{kl}$ is consistent, has rank 40 and has the indicated
+smallest coefficient. The routine \texttt{polygon} checks membership
+of each tuple in the enumerated orbit, eliminates the rational system
+and substitutes the result in all 120 rows.
+
+\begin{table}[ht]
+\caption{Positive bases for the polygon at \eqref{example}. The
+three counts give the composition of each basis.}\label{bases}
+\centering
+\begin{tabular}{@{}r@{\,\(\to\)\,}rrrrr@{}}
+\toprule
+\multicolumn{2}{c}{Edge}&Events&Orbit 3&Orbit 5&$\min c$\\
+\midrule
+2&3&40&0&0&39168\\
+3&106&40&0&0&5120\\
+106&46&40&0&0&5120\\
+46&38&40&0&0&13824\\
+38&39&35&3&2&3072\\
+39&53&12&17&11&$6144/13$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conjugation acts by $p\mapsto \sigma p\sigma$ for
+$\sigma=(0\,1)(2\,3)$ and reverses each edge. This gives bases
+for the other five edges. Lemma~\ref{transfer} and
+Theorem~\ref{classification} now give
+$\ima((f_U-z_k)\overline{(z_l-z_k)})\ge0$ for all eleven edges.
+
+Here is an explicit open neighborhood. Let $M$ have as columns the
+flattened pair tables at each successive permutation. Its rank is 42
+by rational elimination. Its row space contains the constants and all
+single events: the sum over all row pairs containing a fixed row and
+column pairs containing a fixed column is one plus three times
+the corresponding single event. Higher orders follow by complement.
+Thus all $h^{kl}$ lie in this fixed space by \eqref{cbin}. Vanishing
+at $k,l$ imposes two independent conditions, since the constant and
+a distinguishing event belong to the space. Hence the 40 columns
+form a basis of that kernel.
+
+Keep the labels in \eqref{cycle} and the eleven fixed matrices, using
+the reflected columns for the other five. Require distinct entries
+within each list, nonconcyclicity and noncollinearity, and,
+for each edge, the strict inequalities
+\begin{equation}\label{open}
+ h^{kl}_j>0\quad(j\ne k,l),\qquad
+ (A_{kl}\tp A_{kl})^{-1}A_{kl}\tp h^{kl}>0
+ \quad\text{entrywise}.
+\end{equation}
+All hold at \eqref{example}. The kernel calculation guarantees exact
+representation throughout this open set, also when conjugation
+symmetry is lost.
+\end{proof}
+
+\subsection{What nonnegative incidences miss}\label{roots}
+For the vertical edge $39\to53$ the endpoints are $256\mp192\ii$.
+Consider the signed distribution $\nu$ on the following permutation
+labels, zero elsewhere:
+\begin{equation}\label{signed}
+\begin{array}{c|rrrrrrrrrr}
+ j&8&12&23&30&38&48&56&74&78&107\\ \midrule
+ 8\nu_j&1&-1&2&1&1&1&-1&1&1&2 .
+\end{array}
+\end{equation}
+Its total mass is one. For every pair of index sets of equal size
+the mass of $\{p:p(I)=J\}$ is nonnegative, but
+\begin{equation}\label{gap}
+ \sum_j\nu_j z_j=320>256=\max_j\re z_j.
+\end{equation}
+These finite statements follow by summing the ten entries in
+\eqref{signed} on each event and multiplying the five Gaussian
+integers in each assignment. No nonnegative combination of incidences,
+even modulo all permutation identities, can give this edge slack.
+Appendix~\ref{vertical} gives its full expansion using the two
+additional types of inequality.
+
+We give a stronger test to specify the extent of this failure.
+For $I=L\sqcup N$, $|I|=|J|$, and $K\subseteq J$ of size $|L|$,
+consider the event
+\[
+ D_{L,N}(R)=[p(L)\subseteq R,\ p(N)\subseteq R^c],
+ \qquad R\cap J=K.
+\]
+The transposed event $D^t_{K,J\setminus K}(S)$ uses $p^{-1}$ and
+$S\cap I=L$. Take $d_K$ to be the minimum of the values of all these
+row and column cuts, separately for each $K$. Under signed transfer
+to a unitary,
+\begin{equation}\label{lap}
+ \sqrt{m_{I,J}}\le \sum_K\sqrt{d_K}.
+\end{equation}
+Indeed inclusion-exclusion on $N$ expands the cut into events
+$p(L\cup B)\subseteq R$, $B\subseteq N$, with signs $(-1)^{|B|}$.
+These are sums of minor events. Writing $P=U[:,R]U[:,R]^*$, the value
+by Cauchy--Binet is
+\[
+ \det\begin{pmatrix}P_{LL}&P_{LN}\\-P_{NL}&I-P_{NN}\end{pmatrix}
+ \ \ge\ \det P_{LL}\det(I-P_{NN})
+ \ \ge\ m_{L,K}m_{N,J\setminus K}.
+\]
+The determinant formula follows by expanding the identity rows; the first
+inequality uses the positive addition in the Schur complement, with
+a limit from positive diagonal regularizations. The last follows by
+Cauchy--Binet on $R,R^c$. Transposition gives the other bound and
+Laplace expansion proves \eqref{lap}.
+
+For \eqref{signed} the same test passes for every $|I|=2$ and each
+orientation. In unnormalized units let $h=8\nu\{p(I)=J\}$ and
+$u,v$ be the two minima scaled by eight. The routine
+\texttt{root\_tests} enumerates all cuts, checking $h\le u+v$ or
+$(h-u-v)^2\le4uv$ for the 200 splits and their transposes. In
+contrast, $I=J=\{0,1,2\}$ and $L=\{0,1\}$ give $h=2$ and all
+three minima zero. Thus the two-row restriction matters.
+
+\begin{prop}\label{padding}
+The failure of incidence nonnegativity and the two-row tests to
+imply the right-edge bound persists in every order $n\ge5$.
+\end{prop}
+\begin{proof}
+Append $5$ to $a$ and $1$ to $b$ repeatedly, normalize by $6^{n-5}$
+and fix each added label in \eqref{signed}. Every event then reduces
+to an old event or has zero mass. Every cut has nonnegative mass,
+since it is a disjoint sum of events specifying the entire preimage
+of its column set. For two old rows and columns the same cuts remain.
+A positive mass with added labels requires the same added labels
+on both sides. In the Laplace term fixing those labels, each cut
+then bounds the remaining single event or the constant one: for
+one old row its allowed images include the specified old column,
+and their masses add. Thus \eqref{lap} still holds.
+
+A competing permutation exports a subset of core rows and imports
+the same number of core columns. Pair these arbitrarily to complete
+a core permutation. For each exported $i$ with paired column $j$
+replace $a_i+b_j$ by $(a_i+1)(5+b_j)/6$. Over all 120 permutations
+and 31 nonempty subsets the maximum real part is $760/3<256$,
+by \texttt{polygon}. The unexchanged maximum remains $256$ and
+\eqref{signed} still gives $320$.
+\end{proof}
+The padding proves an obstruction to these tests; the positive
+polygon theorem is in order five.
+
+\section{Quadratic sums of squares on the spin group}\label{spin}
+
+An even product $q$ of unit vectors represents an element of
+$\Spin(n)$ and acts by conjugation as $O\in\SO(n)$. Use the real
+coordinates $q_A$ in the even word basis. The following degree is
+the degree of each factor before squaring.
+
+\begin{theorem}\label{soscone}
+Let $\phi$ on $\SO(n)$ be invariant under $O\mapsto D_1OD_2$ for
+diagonal sign matrices with $\det D_1\det D_2=1$. Its pullback to
+$\Spin(n)$ is a sum of squares of real polynomials of degree at most
+two if and only if
+\[
+ \phi(O)=\sum_{I,J} c_{I,J}\,m_{I,J}(O),\qquad c_{I,J}\ge0,
+\]
+including the constant. The identities need hold only on the group.
+\end{theorem}
+\begin{proof}
+On the full Clifford algebra expand
+\[
+ qXq^{-1}=\sum_{A,B\ \mathrm{even}} q_A q_B\,e_A X e_B^{-1}.
+\]
+The word actions on the right are pairwise Hilbert--Schmidt
+orthogonal. Indeed the product of the adjoint of one with another
+is, up to sign, a left and inverse right action by two difference
+words. Unequal sets move every word. Equal nonempty even sets act by
+conjugation with signs that cancel in pairs upon toggling a generator
+of the set. Thus the trace vanishes in both cases. The entries of
+the conjugation operator, grade by grade, are precisely the minors
+of $O$. Reading off its coefficients proves that every $q_Aq_B$
+is a linear combination of minors. Conversely every minor is quadratic
+in the spin coordinates.
+
+Average a polynomial square under $q\mapsto-q$. It splits into the
+square of a linear form and the square of an even polynomial. The
+former is a linear combination of minors and the latter is the square
+of such a combination, allowing constants. Now average over the
+indicated sign pairs; their action lifts by left and right word
+multiplication of the same parity, as in Lemma~\ref{odd}. A minor
+transforms by the character of its row and column sets. On this
+subgroup two characters agree exactly for identical pairs or
+simultaneous complements: the annihilator is generated by the pair
+of all-ones words. Complementary minors coincide up to a fixed sign
+on $\SO(n)$. Thus the linear-form squares average to nonnegative
+constants, and the even-part squares to nonnegative multiples of
+individual minor squares summed over characters. Invariance recovers
+$\phi$. The converse follows from the quadratic formulas.
+\end{proof}
+
+In order five the same degree convention applies in the quaternionic
+model. Indeed the generators $e_i e_4$, $0\le i<4$, of the even
+algebra may be sent to
+\[
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&h\\h&0\end{pmatrix}
+       \quad(h=\mathbf i,\mathbf j,\mathbf k).
+\]
+They anticommute and square to $-1$. Their products give scalar
+quaternions, diagonal differences and matrix units, hence the whole
+16-dimensional real algebra $M_2(\mathbb H)$. Reversal becomes
+adjoint. The spin image in $\mathrm{Sp}(2)$ has the full Lie algebra,
+since its ten independent bivectors are skew-adjoint. The latter
+group is connected by its transitive action on the first unit column
+with connected stabilizer $\mathrm{Sp}(1)$. The identification is
+real linear.
+
+\begin{cor}\label{ceiling}
+For every $n\ge5$ the real-transition determinant slack
+\[
+ \max_p\re z_p(a,b)-\re f_O(a,b)
+\]
+for the data of Proposition~\ref{padding} has no such quadratic-factor
+representation. At five this holds on an open set where the slack is
+nonnegative for every unitary transition.
+\end{cor}
+\begin{proof}
+The slack is sign invariant. Every permutation table is realized by
+a signed permutation in $\SO(n)$. Evaluating on those matrices and
+taking the signed average \eqref{signed} gives a nonnegative value
+on the cone of Theorem~\ref{soscone}, but $256-320$ on the normalized
+slack. The strict separation persists under perturbation and
+Theorem~\ref{polygon} applies at five.
+\end{proof}
+
+\section{The harmonic block and one-sided weights}\label{harmonic}
+
+Return to order five. Let $X=X(U)$ be the $10$-by-$10$ table of
+second minors squared, $M_p=X(p)$, and $M$ the matrix with columns
+$\vect M_p$ in row-major order. Let $F_1$ be pair-point incidence,
+$(F_1)_{I,i}=\one_{\{i\in I\}}$, and set
+\[
+ H=\ker F_1\tp,\qquad T=I-F_1(F_1\tp F_1)^{-1}F_1\tp.
+\]
+The pair space splits orthogonally into the constants, the
+four-dimensional complement of the constants in $\im F_1$, and
+$H$ of dimension five. Every $M_p$ respects the splitting. Since
+$\rank M=42=1+4^2+5^2$, their span is the full block algebra
+$\mathcal B$. Their affine span is its slice with constant block one.
+Lemma~\ref{transfer} puts $X$ in this slice. The identity
+$XF_1=F_1m_1(U)$ determines the entry probabilities $m_1(U)$, and
+complementation gives all other orders.
+
+For pairs $I$ write $u_I(a)=a_{I^c}$ and $v_I(a)=a_I$. A change
+$E=TET$ leaves the entries fixed. By \eqref{cbin} it changes the
+determinant functional on this affine space by
+\begin{equation}\label{variation}
+ u(a)\tp E v(b)+v(a)\tp E u(b).
+\end{equation}
+
+\begin{prop}\label{price}
+Even up to an additive constant and affine identities on permutation
+data, no nonzero multiple of $W$ is a single determinant functional
+$\re(\lambda f_U(a,b))$. This also holds for a real linear functional
+of the two coefficients with one eigenvalue free, and in all orders
+obtained by padding.
+\end{prop}
+\begin{proof}
+The real matrix of the functional on the $H$ block has column
+space in
+\[
+ S_a=\Span_{\R}\{T\re u(a),T\ima u(a),T\re v(a),T\ima v(a)\},
+\]
+so has rank at most four. Pure $H$ blocks are available in
+$\mathcal B$, so affine ambiguity cannot change this restriction.
+In contrast, if $Z=\sum_k e_{L_k}e_{R_k}\tp$, then
+$W=\langle Z,X\rangle$ for the Frobenius pairing. The symmetric
+matrix $TZT$ has characteristic polynomial
+\[
+ s^5(s+1/2)(s-1/3)^4 .
+\]
+Indeed the nullities at $0,-1/2,1/3$ are $5,1,4$ by elimination
+(\texttt{harmonic}). Its rank is five.
+
+If $f=Az+B$, then $\re(\alpha A+\beta B)$ is an evaluation at
+$z=\alpha/\beta$ with multiplier $\beta$ when $\beta\ne0$; the rank
+bound is closed at $\beta=0$. In higher orders restrict to permutations
+fixing every added point. Each evaluation then gains only a common
+scalar, possibly zero, and the same limit argument applies.
+\end{proof}
+
+\subsection{Repairing one face}
+Call a transition \emph{one-sided} for $a$ if a probability vector
+depending on $U,a$ represents $f_U(a,b)$ simultaneously for all $b$.
+We use one dimension left over from the rank bound to construct
+such vectors. A slightly more general version allows prescribed
+conjugacy in $a$.
+
+Let $C$ be a real pair matrix, $\ell=\min_p\langle C,M_p\rangle$,
+and $K$ the columns of $M$ attaining this minimum. Suppose
+$\rank K=41$. Write $B=K^+$ for the Moore--Penrose inverse and
+$B_j$ for row $j$ reshaped as a pair matrix. Choose a subspace
+$H_0\subseteq H$ with basis matrix $Y$ such that $Y\tp C Y$ is
+invertible. Set
+\[
+ G^\natural=Y(Y\tp C Y)^{-1}Y\tp,\quad
+ \delta=\langle C,X\rangle-\ell,\quad
+ q=B\vect X+d,\qquad d\in\ker K.
+\]
+Here $\sym(A)=(A+A\tp)/2$.
+
+\begin{theorem}\label{repair}
+If each active index satisfies
+\begin{equation}\label{forms}
+ Y\tp\big(q_j I-\delta\,\sym(B_jG^\natural)\big)Y\succeq0,
+\end{equation}
+then $U$ is one-sided for every $a$ with $H_0\cap S_a^\perp\ne0$.
+In particular $H_0=H$ works for every $a$. Strict forms and a
+negative $\delta$ give an open neighborhood with this property
+outside $\M_5$.
+\end{theorem}
+\begin{proof}
+Take a real unit vector $h\in H_0\cap S_a^\perp$ and put
+$E=h(G^\natural h)\tp$. Then $E=TET$,
+$\langle C,E\rangle=h\tp C G^\natural h=1$, and
+\eqref{variation} vanishes for every $b$. The corrected table
+$X'=X-\delta E$ lies in $\mathcal B$ with constant block one and
+functional value $\ell$. In $\mathcal B$ the equation equating
+the functional to $\ell$ times the constant block defines a
+41-dimensional linear space, since it is nonzero on $E$. This
+space equals $\im K$ by rank. Hence $B\vect X'+d$ represents $X'$.
+Its entries are $h\tp(q_j I-\delta\,\sym(B_jG^\natural))h$ and
+are nonnegative by hypothesis. Its sum is one by the constant
+block, proving the assertion. Strict inequalities persist by
+continuity.
+\end{proof}
+
+\subsection{Three strict certificates}\label{strictforms}
+For skew-Hermitian $A$ write $\cay(A)=(I-A)(I+A)^{-1}$. Put
+\[
+ A=-10\ii D/11,\;
+ A'=A-\sum_{j=0}^2 t_j(e_j e_{j+1}\tp-e_{j+1}e_j\tp),\quad
+ (t_0,t_1,t_2)=(1/10,-1/20,1/30).
+\]
+Here $\cay(A)=V_{11/10}$ has diagonal $-179/621$ and off-diagonal
+$(200+220\ii D_{ij})/621$. The perturbation $\cay(A')$ has
+nonsymmetric pair data. For both use $C=-Z$. For a real example
+put $S_{ij}=s_{i-j\bmod5}$, $s=(0,1,0,0,-1)$. Specify a second
+functional $C_0$ by the following rows of $90C_0$, extended by
+simultaneous cyclic translation of both index sets:
+\[
+\begin{array}{c|rrrrrrrrrr}
+ &01&02&03&04&12&13&14&23&24&34\\ \midrule
+01&31&1&-9&31&-19&-29&-4&1&-4&1\\
+02&-4&-4&-19&-9&1&1&41&-29&26&-4
+\end{array}
+\]
+
+\begin{table}[ht]
+\caption{Strict one-sided certificates, $H_0=H$, $d=0$ and
+$\ell=-1$. The margin is subtracted from $q_j$ in \eqref{forms}.}
+\label{escapes}
+\centering\small
+\begin{tabular}{@{}lcrcr@{}}
+\toprule
+Transition&$C$&Columns&$-\delta$&Margin\\ \midrule
+$\cay(A)$&$-Z$&60&$6161019119/148718980881$&$1/1000$\\
+$\cay(A')$&$-Z$&60&$12248863020999135511/302494865923190024489$&$1/10000$\\
+$\cay(27S/14)$&$C_0$&42&$102442735/23256759243362$&$1/5000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each row of Table~\ref{escapes} the active rank is 41 and
+$Y\tp C Y$ is invertible. To reproduce the tests, take $Y$ by
+elimination on $F_1\tp$, let the columns of $N$ be a basis of
+$\ker K$, and form
+\[
+ B=(K\tp K+NN\tp)^{-1}K\tp .
+\]
+The routine \texttt{face} checks the four Penrose equations. For
+each of the $60+60+42=162$ forms, all five leading principal minors
+after subtracting the indicated margin are positive. All entries
+and second minors are nonzero, hence so are all minors. The first
+two gaps exceed $1/25$. Thus an open subset of $W>26/25$ satisfies
+\eqref{mdo} for \emph{all} pairs of spectra. The last row gives an
+open subset relative to $\OO(5)$ outside $\M_5$ with the same
+one-sided property.
+
+Direct sums preserve this property for unrestricted $a$, by multiplying
+weights on block permutations. One can also append a singleton and
+mix it with an old row by an arbitrary two-dimensional unitary.
+For a minor containing exactly one affected row, at most one input
+determinant in the multilinear expansion can be nonzero, according
+as the singleton column is present or absent. With both rows the
+modulus is unchanged. The new table is therefore a convex mixture
+of the old padded table and its row swap. Relabel the fixed $a$ in
+the swapped term. Column rotations work in the same way, by relabeling
+$b$. Small rotations retain the strict violation of $W\le1$.
+
+\subsection{Real normal frames}\label{frames}
+Let $C_p$ consist of $p$ leading diagonal blocks
+$2^{-1/2}\left(\begin{smallmatrix}1&1\\ \ii&-\ii\end{smallmatrix}\right)$
+and identity elsewhere. A relative orthogonal frame $O$ for real
+normal matrices with $p,q$ conjugate pairs gives the transition
+$U=C_p^*OC_q$. Put $H_v=I-2vv\tp/(v\tp v)$.
+
+\begin{theorem}\label{framesresult}
+For each row of Table~\ref{realframes} there is a relatively open
+neighborhood of $O=H_vH_wH_r$ in $\OO(5)$ on which $U$ has no
+vanishing minor and $m(U)\notin\M_5$. In rows $(0,0),(1,2),(2,2)$
+the transition is one-sided for every complex $a$. In row $(1,1)$
+it is one-sided for $a_1=\bar a_0$ and $a_2,a_3,a_4$ real. The
+second spectrum $b$ is unrestricted in every row.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{Real frames. Each digit in a vector column is one coordinate.
+The face level is zero.}\label{realframes}
+\centering
+\begin{tabular}{@{}crrrrc@{}}
+\toprule
+$(p,q)$&$v$&$w$&$r$&Columns&$-\delta$\\\midrule
+$(0,0)$&62697&73649&87852&62&$63510695/4105968689761$\\
+$(1,1)$&81214&76265&97915&74&$542634272/194730901875$\\
+$(1,2)$&88384&17894&71123&62&$328081631/2146764153856$\\
+$(2,2)$&13459&36593&24167&58&$759293/31324170240$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Use the 120 digits $c$ and integer seed $s$ in \texttt{FRAMES}
+in the ancillary program. Solve $M\tp\vect C=c$ with free variables
+zero in row-major order. The active labels are the zeros in $c$,
+in increasing order. In all four cases $\rank K=41$. Set
+\[
+ d=10^{-7}(I-BK)s.
+\]
+This correction lies in $\ker K$; the uncorrected vector $B\vect X$
+has a negative entry in each example.
+
+Take $H_0=H$ except at $(1,1)$, where $TCT$ has rank three.
+There take the fixed space in $H$ of the pair permutation induced
+by swapping $0,1$. It has dimension three. The projections of
+$u(a),v(a)$ onto this space are real, since conjugating $a$
+effects this swap. A unit vector perpendicular to both therefore
+exists. In each case $Y\tp C Y$ is invertible on the chosen space.
+The routine \texttt{frames} computes the gaps in Table~\ref{realframes}
+and checks all leading principal minors in \eqref{forms} strictly
+positive with $q_j$ reduced by $10^{-6}$. The calculation uses
+unnormalized eigenvectors and divides the squared minors by the
+products of the squared column norms on the two sides. In particular
+it also checks nonvanishing of the entries and second minors.
+Theorem~\ref{repair} applies. Explicit neighborhoods are given by
+nonvanishing, $\delta<0$ and the same strict form tests with these
+fixed faces and corrections.
+\end{proof}
+
+Swapping the lists covers the reverse pair counts. In particular
+Asiryan's common-minor conclusion for nonreal spectra in order four
+does not extend to order five, even with nonreal pairs on both sides.
+The row $(0,0)$ is also a real transition with no conjugacy imposed
+on either list.
+
+\section{How many eigenvalues can share weights?}\label{twofree}
+
+\subsection{Common weights and a fixed-spectrum obstruction}
+The Fourier matrix of order five has common permutation weights,
+as in \cite[Theorem 1.5(3)]{Eriksson}. Give $x\mapsto sx+t$ over
+$\FF_5$, $s\ne0$, weight $(5-\sqrt5\,\chi(s))/100$.
+The total is one. Two maps realize each pair event and both have
+character $\chi(i-j)\chi(k-l)$ for rows $ij$ and columns $kl$.
+Their sum is
+\[
+ \frac{5-\sqrt5\,\chi(i-j)\chi(k-l)}{50}
+ =\frac{2-2\cos(2\pi(i-j)(k-l)/5)}{25},
+\]
+the squared Fourier minor. Pair data suffice by Section~\ref{harmonic}.
+Phases leave the table unchanged and permutations relabel it. Thus
+Haagerup's classification \cite{Haagerup} covers every normalized
+complex Hadamard matrix of order five; see also
+\cite[Introduction and discussion after Corollary 2.6]{Szollosi}.
+
+The normalized complex conference matrix
+$V_{\sqrt3}=(J-I+\ii\sqrt3D)/4$ has common weights $1/64$ on
+the 24 five-cycles and $1/32$ on the 20 permutations of type $(3,2)$.
+The 100 pair equations are checked in \texttt{controls}. A real
+conference matrix of this order would have two rows with three
+overlapping nonzero entries of equal modulus, precluding orthogonality.
+
+In contrast, the reflection $I-2J/n$ has no common weights for
+$n\ge5$. All second minors on disjoint row and column pairs vanish.
+A supported permutation can therefore move at most three points:
+a longer cycle supplies two vertex-disjoint directed edges, as do
+two nontrivial cycles. But the expected number moved, from the entry
+probabilities, is $4(n-1)/n>3$. The determinant inclusion for
+Householder reflections is due to Drury \cite{Householder}.
+
+\begin{prop}\label{fixed}
+The transition $V_*$ is not one-sided for $a=(0,1,-1,2,\ii)$.
+For the same $a$ and $b=(z,w,1,2,1+\ii)$, a single probability
+vector works for all $z,w\in\C$ at $V_*$, and another does so at
+$I-2J/5$.
+\end{prop}
+\begin{proof}
+For a polynomial in $b$ let $c_k$ be its square-free coefficients
+of degree $k$ in lexicographic subset order. Use the real functional
+$\sum_k(r_k\cdot\re c_k+s_k\cdot\ima c_k)$ with the following vectors,
+where $0$ denotes an all-zero vector:
+\[
+\begin{array}{c|l|l}
+ k&r_k&s_k\\ \midrule
+1&0&(-14,-6,-8,-8,0)\\
+2&(9,13,8,0,8,9,0,5,2,-6)&(6,4,7,0,0,6,0,0,0,0)\\
+3&(-10,-12,-6,-4,-4,-3,-6,-4,-6,0)&(-6,-6,2,-8,-6,0,0,0,0,0)\\
+4&(6,6,-2,0,0)&0
+\end{array}
+\]
+For each permutation the coefficient of $b_J$ is
+$\prod_{i:p(i)\notin J}a_i$. The full distribution of the functional is
+\[
+ \begin{array}{c|rrrrrrr}
+ \text{value}&0&3&9&12&15&21&24\\ \midrule
+ \text{multiplicity}&52&4&4&48&4&4&4
+ \end{array}
+\]
+On $f_{V_*}$ the coefficient is
+$\sum_{|I|=|J|}a_{I^c}m_{I,J}(V_*)$, giving the value $-24/125$.
+This separates the coefficient vector from the convex hull.
+
+For the slice, interchange the lists, using $U^*$ as transition.
+With this indexing the respective supports are
+\[
+ (0,13,29,42,50,62,79,86,110),\qquad (0,5,50,62,78,86).
+\]
+Form columns from the real and imaginary parts of the coefficients
+of $1,w,z,zw$, followed by a one for mass. Solving on the two
+supports gives positive weights in both cases, with all nine
+equations checked by substitution in \texttt{fixed\_spectrum}.
+\end{proof}
+
+\subsection{Two coefficients versus four}
+For one free variable, pointwise inclusion
+$Az+B\in\conv\{A_pz+B_p\}$ for all $z$ is equivalent to inclusion
+of the coefficient pair in the corresponding convex hull. Indeed
+a strict real separator $\re(\alpha A+\beta B)$ can be perturbed to
+have $\beta\ne0$, then evaluated at $\alpha/\beta$. For two free
+variables a coefficient functional need not factor this way.
+
+\begin{theorem}\label{two}
+In each order $n\ge4$ there exist real orthogonal transitions and
+fixed spectral data for which the four complex coefficients of the
+two-variable determinant lie outside the permutation coefficient
+hull, yet nonnegative weights depending only on the first variable
+give \eqref{mdo} for every value of both variables. These properties
+hold on a relatively open set of the fixed data and transition.
+\end{theorem}
+\begin{proof}
+Take
+\[
+ \begin{aligned}
+ a&=(z,w,1+\ii/6,(4+\ii)/60,2,\ldots,2),\\
+ b&=(-3-4\ii,0,1,2,1+\ii,\ldots,1+\ii).
+ \end{aligned}
+\]
+Divide the determinant and all competitors by $(3+\ii)^{n-4}$.
+Start with the orthogonal matrix of \cite[Example 1.3]{Zheng}
+\[
+ O_4=\frac17
+ \begin{pmatrix}
+ 1&4&4&4\\-4&1&4&-4\\-4&-4&1&4\\-4&4&-4&1
+ \end{pmatrix}.
+\]
+For $n\ge5$ take $O_n=H_v(O_4\oplus I_{n-4})$, where
+$v=(1,2,3,5,t)\tp$, $t\in\R^{n-4}$ and $\norm t=2000$.
+Simultaneous conjugation by $I_4\oplus R$ rotates $t$ and preserves
+both diagonal lists. Taking $t$ to the first spectator axis leaves
+a five-dimensional block and a factor $3+\ii$ per remaining
+coordinate. Thus there are just two normalized targets. At order five
+no entry or second minor vanishes.
+
+Write $f=f_{00}+f_{01}w+f_{10}z+f_{11}zw$ and put
+\[
+ \Phi(f)=\re\big((188+94\ii)f_{00}+(6+5\ii)f_{01}
+                   +(14+9\ii)f_{10}+(11+10\ii)f_{11}\big).
+\]
+For each core $b_j$ assigned to a spectator, replace it in the core
+list by $1+\ii$ and multiply the product by $(2+b_j)/(3+\ii)$.
+Permuting these four slots exhausts all normalized competitors,
+with the number $d$ of replacements at most $n-4$. The exact minima
+are
+\[
+\begin{array}{c|ccccc}
+ d&0&1&2&3&4\\ \midrule
+ \min\Phi&1297/40&3691/100&95987/1500&563737/5000&18939531/12500 .
+\end{array}
+\]
+The target values for $n=4$ and $n\ge5$, respectively, are
+\[
+ \frac{5595503}{172872},\qquad
+ \frac{63985304971449890909}{1975718525947813080},
+\]
+both below $1297/40$. In \texttt{two\_free} the coefficients are
+computed as principal minors of the constant matrix by deleting
+neither variable index, the $w$ index, the $z$ index, or both.
+The unreplaced competitors already have real affine dimension eight.
+The matrix of $\Phi$ has nonzero determinant, so this functional
+cannot be an evaluation even modulo affine relations.
+
+Now let $f_p$ denote the 24 unreplaced competitors. There are positive
+rational numbers $c_{pj}$ on the support below such that
+\begin{equation}\label{linearweights}
+ \sum_{p,j} c_{pj}|\ell_j(z)|^2(f_p(z,w)-f(z,w))=0 .
+\end{equation}
+The forms, numbered from zero, are $1,z$, followed by
+$1+(s+\ii t)z$ for $(s,t)\in\{-1,0,1\}^2\setminus\{(0,0)\}$
+in lexicographic order. Number the permutations of four labels from
+zero. The codes $10p+j$ are
+\[
+\begin{gathered}
+7,27,29,31,33,70,71,77,95,99,107,114,120,123,129,\\
+130,139,174,178,180,185,200,222,231,235 .
+\end{gathered}
+\]
+Expand each column in independent $z,\bar z,w$, using the twelve
+monomials $z^r\bar z^s w^k$ with $0\le r\le2$, $0\le s,k\le1$.
+Take real and imaginary parts and append a one. With right side the
+last unit vector, both $25$-by-$25$ systems are nonsingular and all
+solution entries exceed $1/10000$ (\texttt{sos}). The total weight
+is positive for every $z$ since the constant form occurs. Normalize
+to obtain the assertion.
+
+For each fixed $n$, retain the 24 permutations fixing all spectators
+individually. The two strict conditions, separation and positivity
+of the unique solution, survive small perturbations of the transition
+and fixed spectral data by continuity. The spectator values may in
+particular be made distinct.
+\end{proof}
+
+\section{Positive polynomial weights}\label{poly}
+
+Fix the transition and all but two eigenvalues $z,w$ of the same
+list. Homogenize $z=u_1/u_0$, $u\in\C^2$. The two coefficients of
+$1,w$, after multiplication by $u_0$, are $Fu$ for a complex
+$2$-by-$2$ matrix $F$ and similarly $F_pu$ for each permutation.
+Set $N=n!$, $F_{\rm av}=N^{-1}\sum_p F_p$ and
+$F_\epsilon=(1-\epsilon)F+\epsilon F_{\rm av}$.
+
+\begin{theorem}\label{equiv}
+Suppose the real affine span of $\{F_pu\}_p$ is $\C^2$ for every
+$u\ne0$. Then \eqref{mdo} holds for all $z,w$ if and only if for
+each $0<\epsilon<1$ there are an integer $m\ge0$ and positive
+definite Hermitian operators $H_p$ on $\Sym^m\C^2$ such that
+\begin{equation}\label{polyweights}
+ \sum_p \langle u^{\otimes m},H_p u^{\otimes m}\rangle
+                      (F_p-F_\epsilon)u=0
+ \qquad\text{identically in }u .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Normalizing the weights and letting $\epsilon\downarrow0$ proves
+sufficiency. Conversely, one-variable separation in $w$ gives
+$Fu\in\conv\{F_pu\}$ for each $u_0\ne0$, and compactness of the
+simplex gives the missing projective point. On the unit sphere
+choose measurable probability vectors $p(u)$ representing
+$F_\epsilon u$ with all entries at least $\epsilon/N$. Indeed,
+try the affinely independent supports for $Fu$ in a fixed order,
+taking the first nonnegative solution, then mix with uniform mass.
+The tests of independence and nonnegativity are Borel, and a
+minimal support is affinely independent.
+
+Let $A=A(u)$ be the real $4$-by-$N$ matrix of columns
+$(F_p-F_\epsilon)u$ in real coordinates. Write
+\[
+ g=\det(AA\tp),\qquad R=gI-A\tp\adj(AA\tp)A,\qquad
+ \lambda=\min_{\norm u=1}g(u)>0.
+\]
+The strict minimum uses the span hypothesis. We have $AR=0$ and
+$R(u)p(u)=g(u)p(u)$. The entries of $R$ are homogeneous of total
+degree eight and invariant under common phase, which acts by
+simultaneous real rotations on the outputs. Hence they have
+bidegree $(4,4)$. Write each as
+$\langle u^{\otimes4},C_{ij}u^{\otimes4}\rangle$ with $C_{ij}$
+Hermitian; take $L\ge\max_{ij}\norm{C_{ij}}_{\rm op}$.
+
+With $\mu$ uniform probability on the unit sphere, set
+\[
+ h_i(u)=\int |\langle u,v\rangle|^{2d}(R(u)p(v))_i\,d\mu(v).
+\]
+This gives the required identity by $AR=0$. We claim the Gram
+operators of $h_i$ are positive definite for $m=d+4$ whenever
+\begin{equation}\label{degree}
+ \frac{4L\sqrt{d+5}}{d+1}<\frac{\lambda\epsilon}{N}.
+\end{equation}
+Indeed put $C_i(v)=\sum_j p_j(v)C_{ij}$. The Gram operator is the
+compression to symmetric tensors of the average of
+$(v^{\otimes d})(v^{\otimes d})^*\otimes C_i(v)$.
+For a unit symmetric tensor of degree $d+4$, denote its contraction
+against $v^{\otimes d}$ by $y_v$ and the projection of $y_v$ onto
+$\C v^{\otimes4}$ by $z_v$. Then
+\[
+ \int\norm{y_v}^2\,d\mu=\frac1{d+1},\qquad
+ \int\norm{z_v}^2\,d\mu=\frac1{d+5}.
+\]
+To see this, the mean projector onto $v^{\otimes j}$ is the identity
+on the symmetric subspace divided by $j+1$. In the normalized monomial
+basis, phases kill cross terms and each diagonal is
+$\binom jk\int_0^1 t^k(1-t)^{j-k}\,dt=1/(j+1)$: $|v_1|^2$ is
+uniform by normalizing two independent complex Gaussians, whose
+squared radii are independent exponentials.
+
+The quadratic form of $C_i(v)$ on $z_v$ is at least
+$(\lambda\epsilon/N)\norm{z_v}^2$, by the identity for $R(v)p(v)$.
+Replacing $z_v$ by $y_v$ costs at most
+$2L\norm{y_v-z_v}\norm{y_v}$ pointwise. By orthogonality and
+Cauchy--Schwarz the integrated loss is at most
+$4L/((d+1)\sqrt{d+5})$. This is less than the integrated gain
+$\lambda\epsilon/(N(d+5))$ by \eqref{degree}.
+\end{proof}
+
+The span hypothesis is generic for $n\ge5$. For fixed distinct
+assigned columns $i,j$ in the first two positions, the product of
+the remaining factors generically takes three noncollinear values.
+Indeed three remaining fixed entries $0,1,2$ and assigned entries
+$0,1,\ii$ give $0,2+2\ii,3\ii$ under cyclic assignments, with the
+other factors chosen nonzero. This witnesses a nonzero real polynomial
+condition for each of finitely many ordered pairs. Take the $b_j$
+distinct. For any $j$ and $u\ne0$ some $i\ne j$ has
+$u_1+b_i u_0\ne0$. The affine span then contains the complex line
+through $(b_j,1)$ by variation of the tail products. Two different
+$j$ suffice. Density would thus extend a universal inclusion proof;
+the converse construction for a fixed input uses the stated rank
+hypothesis.
+
+Theorem~\ref{repair} gives degree-zero examples without any genericity:
+take the two free slots in $b$ with $a$ fixed. The repaired weights
+are constant on the slice. Mixing them with $\epsilon/N$ on every
+permutation gives strictly positive degree-zero weights for
+$F_\epsilon$. Multiplication by $\norm u^2$ raises the degree to one.
+
+\begin{prop}\label{pauli}
+For abstract rank-one competitors $F_p$ there is no uniform degree
+bound based only on pointwise convex inclusions. For each $m\ge1$
+one can have $Fu\in\conv\{F_pu\}$ for all $u$ with no nonzero
+collection of positive semidefinite weights of degree $m$ in
+\eqref{polyweights}, even for all sufficiently small damping.
+\end{prop}
+\begin{proof}
+Use the Pauli matrices
+\[
+ \sigma=\left(
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix},
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}\right).
+\]
+Take $F=I_2$, $1<r<1+2/m$, and finitely many real unit directions
+$a$ with $\conv\{ra\}$ containing the unit ball. Such a set follows
+from a finite cover by caps $x\cdot a>1/r$. For each $a$ choose a
+perpendicular unit vector $b$ and use $K_{a,\pm}=r(a\pm\ii b)\cdot
+\sigma$. These matrices are nonzero of square zero, hence rank one.
+For unit $u$, the vector $s=(u^*\sigma_j u)_j$ has length one and
+$(s\cdot\sigma)u=u$, by $2uu^*-I=s\cdot\sigma$. Averaging the two
+signs and using the ball containment proves the inclusions.
+
+At $\epsilon=0$, multiply \eqref{polyweights} by $u^*$, take real
+parts and integrate. Each weight pairs, up to a common sign, with
+\[
+ \int(1-r u^*(a\cdot\sigma)u)
+       (u^{\otimes m})(u^{\otimes m})^*\,d\mu(u).
+\]
+In an eigenbasis of $a\cdot\sigma$ the same beta integrals give
+eigenvalues $(1-r(2k-m)/(m+2))/(m+1)>0$ for $0\le k\le m$.
+The pairings cannot sum to zero unless all weights vanish. Strict
+positivity persists for small damping. Multiplication by powers of
+$\norm u^2$ excludes lower degrees as well. For $m=1$ the six signed
+coordinate directions and $r=2$ give inradius $2/\sqrt3$ and least
+eigenvalue $1/6$.
+\end{proof}
+The permutation competitors have shared assignment products in
+addition to rank one. The degree needed for those products is a
+separate question.
+
+\section{Real normal matrices near real spectra}\label{stable}
+
+We now vary the spectra while allowing every real relative frame.
+A double real center can split into a conjugate pair on its own
+scale. The useful quantity will be a product of two splitting
+amplitudes, rather than a power of the largest one.
+
+\begin{theorem}\label{stability}
+Let $x,y\in[-1,1]^n$, $n\ge2$, have multiplicities at most two
+within each list. Assume $x_i+y_j\ne0$ for all $i,j$. Let $g$ be
+the minimum of one, the numbers $|x_i+y_j|$, and all nonzero
+within-list gaps in either list. Put
+\begin{equation}\label{radius}
+ C=n!(4n)^n(2n)^3,\qquad
+ \tau_0=\frac{g^{n+1}}{16(n+1)C}.
+\end{equation}
+Replace each double center $c,c$ independently by $c+\ii t_r,c-\ii t_r$
+with $|t_r|\le\tau_0$. Every pair of real normal matrices with the
+resulting spectra satisfies \eqref{mdo}.
+\end{theorem}
+
+\begin{proof}
+The symmetric and skew parts of a real normal matrix commute.
+Diagonalizing the symmetric part orthogonally confines the skew
+part to the double planes. We are therefore considering
+\[
+ F_t(O)=\det\big(X+K+O(Y+L)O\tp\big),\qquad
+ X=D_x,\quad Y=D_y,\quad O\in\OO(n),
+\]
+where the skew blocks of $K,L$ are
+$t_r\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Write $\tau=\max_r|t_r|$, zero for an empty list. The determinant
+is real and the set of permutation products is conjugation invariant.
+The real part of each product belongs to its convex hull by averaging
+with its conjugate. It is enough to prove, for each $\rho=\pm1$,
+\begin{equation}\label{support}
+ \max_O\rho F_t(O)\le\max_p\rho\re z_p .
+\end{equation}
+
+\medskip\noindent\textit{Locating a maximizer.}
+At zero splitting both extrema are permutation values, as in
+Fiedler's theorem \cite{Fiedler}. Here is a direct argument.
+At a nonzero extremum differentiation in every skew direction gives
+$[OYO\tp,(X+OYO\tp)^{-1}]=0$, hence simultaneous diagonalization.
+If permutation products have both signs, neither extremum is zero.
+Otherwise every two-by-two sign product in the array $x_i+y_j$ is
+positive, by comparing assignments that differ by a transposition.
+Rows of signs agree up to sign. When $y$ is sorted, opposite rows
+can occur only if both are constant. Thus each row has constant
+sign or each column has constant sign. In the first case the ordered
+eigenvalues of $X+OYO\tp$ lie in
+$[x_{(i)}+\min y,x_{(i)}+\max y]$ by the min--max principle, excluding
+zero. The other case interchanges $X,Y$. In particular both endpoint
+magnitudes are at least $g^n$.
+
+The sum of absolute coefficients in $t$ of $F_t$, or of any mixed
+derivative of order at most three along products of rotations with
+unit Frobenius generators, is bounded by $C$. In fact the constant
+matrix has operator norm at most two and there are at most $n$
+skew coefficients, each of operator norm at most one. Each entry
+thus has coefficient sum at most $n+2\le4n$. Each differentiation
+of the conjugated part costs a factor at most two by the commutator
+bound, and the determinant product rule assigns a derivative to one
+of $n$ entries. The same bound covers the undifferentiated permutation
+products. Transposition gives $F_t=F_{-t}$. Thus the function and
+all the indicated derivatives differ from their zero-splitting values
+by at most $C\tau^2$.
+
+Fix a maximizer $O_*$ of $\rho F_t$. Comparing with the former
+maximizer gives
+$|F_0(O_*)|\ge g^n-2C\tau^2\ge g^n/2$.
+Set $B=O_*YO_*\tp$ and $M=X+B$. By stationarity of $F_t$ and
+the determinant derivative at $t=0$,
+\[
+ \norm{[B,M^{-1}]}_F\le 2C\tau^2/g^n,\qquad
+ \norm{[X,B]}_F\le 8C\tau^2/g^n ,
+\]
+where the second bound uses $\norm M_{\rm op}\le2$ on both sides
+of the first commutator. Delete entries of $B$ between distinct
+$X$-centers to form $B_d$. Then
+\[
+ d=\norm{B-B_d}_F\le 8C\tau^2/g^{n+1}.
+\]
+Diagonalize $B_d$ inside the $X$-blocks and replace its ordered
+eigenvalues by those of $B$. Each changes by at most $d$ by the
+min--max principle, so the resulting $B'$ commutes with $X$ and
+$\norm{B-B'}_F\le(1+\sqrt n)d$.
+
+One can choose a frame $O'$ with $O'Y(O')\tp=B'$ and
+\[
+ \norm{O_*-O'}_F\le\sqrt2\,\norm{B-B'}_F/g.
+\]
+Indeed, in eigenframes of $B,B'$ the sum of squared overlaps between
+different centers is at most $\norm{B-B'}_F^2/g^2$, by expanding
+the square. Within equal-center blocks choose rotations by singular
+value decomposition. The squared frame distance is then
+$2\sum_i(1-\sigma_i)$ for the singular values of the diagonal overlap
+blocks. Use $1-\sigma_i\le1-\sigma_i^2$ and sum.
+
+Choose a closest commuting frame $O_0$ in logarithmic distance. More
+precisely, minimize $\norm{\log(O_*O_0\tp)}_F$ over commuting frames
+at chord distance at most one from $O_*$. In this compact set the
+principal logarithm exists and its norm lies between the chord
+length and twice that length by the rotation angle formula. With
+$O_*=\exp(Z)O_0$ we obtain
+\begin{equation}\label{theta}
+ \theta=\norm Z_F\le 2\norm{O_*-O'}_F
+          \le 32(n+1)C\tau^2/g^{n+2}<1.
+\end{equation}
+Thus $O'$ is admissible and the minimum is interior to the chord
+constraint. Under a tangent motion $e^{sH}O_0$, differentiation
+of $-\tr\big(\log(e^Z e^{-sH})^2\big)$ at zero gives $2\tr(ZH)$
+by cyclicity. Consequently $Z$ is perpendicular to rotations inside
+each $X$-block and each $O_0YO_0\tp$-block. In a simultaneous diagonal
+basis $Z_{ij}$ can be nonzero only if \emph{both} centers differ.
+
+\medskip\noindent\textit{Controlling the gain from rotation.}
+Relabel the assigned centers in this basis and set $s_i=x_i+y_i$,
+$p_0=\prod_i s_i$. Let $p_{ij}$ be the product after swapping the
+two assigned $y$'s. The zero-splitting second derivative of
+$\rho F_0(e^{sH}O_0)$ at zero equals
+\begin{equation}\label{hessian}
+ 2\sum_{i<j} H_{ij}^2\,\rho(p_{ij}-p_0).
+\end{equation}
+A coordinate rotation interpolates the two products by squared sine;
+mixed terms vanish by simultaneous diagonal signs. When both centers
+differ, the two gaps times the other $n-2$ factors give
+$|p_{ij}-p_0|\ge g^n$. For unit Frobenius generators the change of
+the second derivative between \eqref{hessian} and any point of the
+path $e^{u Z}O_0$, $0\le u\le1$, at splitting $t$, is at most
+$C(\tau^2+\theta)<g^n/2$. This uses the mixed third derivative
+along $e^{sH}e^{u Z}O_0$ and \eqref{theta}; indeed
+$C\theta\le g^n/(8(n+1))$ by \eqref{radius}.
+A positive coefficient in any such coordinate direction would give
+positive second derivative at $O_*$ for a normalized coordinate
+rotation, a contradiction. Hence if $\theta>0$ the actual second
+derivative in the unit direction $Z/\theta$ is at most $-g^n/2$
+along the whole path.
+
+In the simultaneous basis each double plane is a pair of coordinates,
+with its skew orientation determined up to sign. Call a plane
+\emph{matched} if it is also a double plane on the other side.
+Among all remaining planes define
+\[
+ \eta=\max_{r\ne s\ {\rm unmatched}}|t_r t_s|,
+\]
+with value zero for fewer than two planes. If at most one unmatched
+amplitude is nonzero, $O_0$ is stationary for $F_t$. Indeed the two
+summands decompose into common singleton and two-dimensional blocks.
+An off-block variation has zero determinant derivative, and on each
+two-plane at least one summand is scalar plus skew and commutes with
+every plane rotation. This includes a plane meeting a zero-amplitude
+plane on a single coordinate.
+
+It follows, by setting all but one unmatched variable to zero in turn,
+that every first-derivative monomial at $O_0$ contains two distinct
+unmatched variables. The gradient norm is at most $C\eta$. Taylor's
+inequality, maximizing $C\eta\theta-g^n\theta^2/4$, gives
+\begin{equation}\label{gain}
+ \rho F_t(O_*)\le \rho F_t(O_0)+C^2\eta^2/g^n .
+\end{equation}
+
+\medskip\noindent\textit{The gain from choosing signs.}
+On each matched plane assign the conjugate eigenvalues so that their
+two factors multiply to the actual block determinant, using the
+relative skew orientations. Give each unmatched plane an independent
+uniform sign $\epsilon_r$, adding $+\ii\epsilon_r t_r$ at one endpoint
+and $-\ii\epsilon_r t_r$ at the other. These choices are genuine
+assignments after row relabeling. Let $P(\epsilon)$ be the real part
+of the product. Its mean equals $F_t(O_0)$ if at most one unmatched
+amplitude is nonzero, by the same block calculation. There is no
+mixed discrepancy in degree two: the mixed signs average to zero
+and two distinct unmatched skew blocks cannot supply the two entries
+of a transposition. Both polynomials are even under global reversal
+of $t$. Each remaining discrepancy thus has degree at least four and
+contains two unmatched variables, giving
+\[
+ |\EE P-F_t(O_0)|\le 2C\eta\tau^2 .
+\]
+
+Suppose $\eta>0$ and choose $r,s$ attaining it. The coefficient of
+$t_rt_s$ in $\EE(\epsilon_r\epsilon_s P)$ has modulus at least
+$g^{n-2}$. For disjoint pairs $(i,j),(k,l)$ its modulus is
+\[
+ |s_i-s_j|\,|s_k-s_l|\prod_{h\notin\{i,j,k,l\}}|s_h|.
+\]
+The opposite centers differ within each unmatched pair. For pairs
+meeting at $i$, relabel so $x_i=x_j$ and $y_i=y_k$. Up to sign the
+coefficient is
+\[
+ (s_j+s_k-s_i)\prod_{h\notin\{i,j,k\}}s_h
+       =(x_k+y_j)\prod_{h\notin\{i,j,k\}}s_h .
+\]
+Here one needs the hypothesis even for unassigned cross-sums. Higher
+terms of this signed average contain both variables and have degree
+at least four, so their total costs at most $C\eta\tau^2$.
+
+Conditioning on either value of $\epsilon_r\epsilon_s$ now yields
+\[
+ \max_\epsilon\rho P(\epsilon)
+ \ge\rho\EE P+|\EE(\epsilon_r\epsilon_s P)|
+ \ge\rho F_t(O_0)+\eta(g^{n-2}-3C\tau^2).
+\]
+This dominates \eqref{gain}, since $\eta\le\tau^2$ and
+$(3C+C^2/g^n)\tau^2<g^n$ by \eqref{radius}. For $\eta=0$,
+\eqref{gain} and the exact sign average suffice. This proves
+\eqref{support} for both signs.
+\end{proof}
+
+A common rescaling of the lists can be made before applying the
+theorem. For example, take $x=(5,5,3,3,-4)/5$ and
+$y=(2,2,0,0,-2)/5$. Here $g=1/5$. Splitting all four planes by the
+same nonzero amount below the radius gives two spectra off generalized
+circles: in each list the circle through the pairs misses the singleton.
+The theorem permits arbitrarily unequal splitting scales as well.
+
+\section{Remaining questions}
+The five-minor functional separates orthogonal from unitary data but
+does not give a determinant separator. At $V_*$ even a fixed spectrum
+can obstruct common weights, while particular two-variable slices
+have such weights. Whether \eqref{mdo} holds at $V_*$ for every pair
+of spectra remains open. So do the unrestricted conjecture in orders
+$n\ge5$, the general real-transition problem in order five with
+complex spectra, and the real normal problem in order five beyond
+the hypotheses proved here.
+
+\appendix
+\section{An integer certificate for the vertical edge}\label{vertical}
+
+Let $E_t$ be event number $t$ as in Section~\ref{spectral}.
+For a tuple $T$ put $E_T=1-\sum_{t\in T}E_t$. On every unitary
+of order five at \eqref{example} the following equality holds:
+\[
+ 13(256-\re f_U)=8\sum_T c_T E_T(U).
+\]
+The two halves of the table give the 40 terms, read down the left
+and then down the right. The first twelve are individual events,
+the next seventeen are orbit 3 slacks and the last eleven are orbit 5
+slacks. For instance $E_7=\ev{01}{23}$, since $23$ is pair number
+seven. The equality can be checked on permutations alone by
+Lemma~\ref{transfer}; each summand on the right is nonnegative by
+Theorem~\ref{classification}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}
+\toprule
+$T$&$c_T$&$T$&$c_T$\\\midrule
+$0$&2534&$(19,29,74,101,102)$&16\\
+$7$&16&$(20,39,99,120,121)$&586\\
+$10$&126&$(29,47,48,102,117)$&66\\
+$21$&81&$(30,52,55,103,123)$&10\\
+$22$&32&$(31,32,47,105,110)$&48\\
+$23$&312&$(40,68,88,120,121)$&508\\
+$39$&128&$(47,63,87,110,114)$&104\\
+$45$&55&$(50,69,99,120,121)$&306\\
+$46$&296&$(67,71,72,105,120)$&8\\
+$89$&726&$(1,11,39,94,120)$&96\\
+$92$&114&$(1,16,19,93,110)$&16\\
+$98$&530&$(1,82,83,94,112)$&50\\
+$(1,3,88,110,120)$&312&$(5,25,38,82,121)$&12\\
+$(5,6,99,116,121)$&312&$(13,43,75,91,119)$&4\\
+$(5,94,97,102,107)$&56&$(13,43,84,99,120)$&2\\
+$(6,27,56,107,108)$&34&$(13,47,60,73,109)$&66\\
+$(6,27,57,116,119)$&2&$(14,57,58,60,116)$&28\\
+$(13,51,58,102,112)$&42&$(22,47,49,60,110)$&38\\
+$(14,56,58,104,114)$&6&$(30,60,75,88,110)$&42\\
+$(17,19,58,108,118)$&380&$(36,40,78,79,116)$&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Asiryan}
+V.~Asiryan, \emph{A proof of the Marcus--de Oliveira conjecture for
+real normal matrices of order four}, preprint, December 18, 2026,
+\href{https://arxiv.org/abs/2612.28466v2}{arXiv:2612.28466v2}.
+
+\bibitem{Drury}
+S.~W. Drury, \emph{A counterexample to a question of Merikoski and
+Virtanen on the compounds of unitary matrices}, Linear Algebra Appl.
+\textbf{168} (1992), 251--257.
+
+\bibitem{Householder}
+S.~W. Drury, \emph{OMC for Householder reflections}, Linear Algebra
+Appl. \textbf{298} (1999), 159--169.
+
+\bibitem{Eriksson}
+Lluis Eriksson, \emph{The squared-minor polytope hierarchy for the
+Marcus--de Oliveira conjecture: refutation of orthogonal convex hull
+lifting for all $n\ge6$ via Tao's $S_6$ and $\mathrm{Out}(S_6)$,
+exact $\Spin(6)\cong\SU(4)$ spectral projector decomposition, and
+universal DFT permutation measures}, AIRR working paper, December 8,
+2026, \href{https://airr.science/papers/ARR-2026-5B9HFZVHVM8NDS5N/ARR-2026-5B9HFZVHVM8NDS5N-v1.pdf}{ARR-2026-5B9HFZVHVM8NDS5N-v1}.
+
+\bibitem{Fiedler}
+M.~Fiedler, \emph{Bounds for the determinant of the sum of Hermitian
+matrices}, Proc. Amer. Math. Soc. \textbf{30} (1971), 27--31.
+
+\bibitem{Haagerup}
+U.~Haagerup, \emph{Orthogonal maximal abelian $*$-subalgebras of
+the $n\times n$ matrices and cyclic $n$-roots}, in \emph{Operator
+Algebras and Quantum Field Theory} (Rome, 1996), International Press,
+Cambridge, MA, 1997, 296--322.
+
+\bibitem{Heddon}
+Chris Heddon, \emph{Exact proof of $\mathrm{POVM}(4,3)$ and the
+$(r_1,r_2,r_3)\times(N-4,1^4)$ complex normal Marcus--de Oliveira
+conjecture}, preprint, December 19, 2026,
+\href{https://hexagonmath.org/abs/2612.04330v1}{hexagon:2612.04330v1}.
+
+\bibitem{Huang}
+H.~Huang, \emph{The Marcus--de Oliveira conjecture for one spectrum
+on a circle or a line}, preprint, December 18, 2026,
+\href{https://arxiv.org/abs/2612.30246v1}{arXiv:2612.30246v1}.
+
+\bibitem{Marcus}
+M.~Marcus, \emph{Derivations, Pl\"ucker relations, and the numerical
+range}, Indiana Univ. Math. J. \textbf{22} (1973), 1137--1149.
+
+\bibitem{Oliveira}
+G.~N. de Oliveira, \emph{Normal matrices (research problem)}, Linear
+Multilinear Algebra \textbf{12} (1982), 153--154.
+
+\bibitem{Petkov}
+Samuil Petkov, \emph{The complete $3\times3$ three-outcome POVM
+minor polytope, all $(r_1,r_2,r_3)\times(N-3,1,1,1)$ complex normal
+Marcus--de Oliveira conjecture, and universal $m$-way projection-DPP
+dominance}, preprint, December 14, 2026,
+\href{https://hexagonmath.org/abs/2612.01995v1}{hexagon:2612.01995v1}.
+
+\bibitem{Szollosi}
+F.~Sz\"oll\H{o}si, \emph{Complex Hadamard matrices of order 6:
+a four-parameter family}, J. Lond. Math. Soc. (2) \textbf{85}
+(2012), 616--632, \href{https://arxiv.org/abs/1008.0632}{arXiv:1008.0632}.
+
+\bibitem{Tao}
+T.~Tao, \emph{Fuglede's conjecture is false in 5 and higher
+dimensions}, Math. Res. Lett. \textbf{11} (2004), 251--258.
+
+\bibitem{Zheng}
+Dongzhe (Denzel) Zheng, \emph{The Marcus--de Oliveira conjecture for $n=4$},
+preprint, October 2026,
+\href{https://doi.org/10.13140/RG.2.2.36790.25923}{doi:10.13140/RG.2.2.36790.25923}.
+
+\end{thebibliography}
+\end{document}
