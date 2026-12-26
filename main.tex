@@ -56,26 +56,30 @@
 \email{zabc@njtech.edu.cn}
 \renewcommand{\urladdrname}{\textit{ORCID}}
 \urladdr{\href{https://orcid.org/0009-0001-2523-700X}{0009-0001-2523-700X}}
-\date{December 22, 2026}
+\date{December 22, 2026 \quad (revised December 26, 2026)}
 \subjclass[2020]{Primary 15A15; Secondary 15A18, 15B57, 15A66, 52A20}
 \keywords{Squared minors, Clifford algebra, normal matrices, determinantal conjecture, convex hulls}
 
 \begin{document}
 \begin{abstract}
 Five squared second minors separate the unitary group of order five
-from the convex hull of real orthogonal minor data. Their sum is at
+from the convex hull of real orthogonal minor data: their sum is at
 most one over the reals and attains $27/25$ over the complex numbers.
-The real inequality follows from anticommuting operators on a Clifford
-algebra. Applied to ten third minors in order six, the same argument
-gives the exact orthogonal minimum of the sum over Tao's 45 zero
-positions. This disproves Eriksson's Conjecture 6.1 and proves
-Conjecture 6.2. We classify the maximal tests of this kind in order
-five. Two of the resulting unitary inequalities establish the
-Marcus--de Oliveira inclusion on an open set of spectra where
-minor nonnegativity and two-row Laplace bounds are insufficient.
-We also give a criterion for one-sided permutation weights, a
-polynomial formulation for two variable eigenvalues, and an explicit
-stability radius for independent conjugate splittings of real spectra.
+Applied to ten third minors in order six, the same Clifford-algebra
+parity argument gives the exact orthogonal minimum one over Tao's 45
+zero positions, refuting Eriksson's Conjecture~6.1 and proving
+Conjecture~6.2. These core separations and the sharp orthogonal
+minimum were previously obtained by Wu and Peng (December~11, 2026).
+Building on the same Clifford-parity framework, we establish an
+explicit unitary gap below $5/4$ ($27/25\le\max_{\UU(5)}W\le 5/4-1/648$),
+classify all $17\,200$ maximal parity families in order five into
+eleven orbits, and use two resulting unitary inequalities to prove
+the Marcus--de Oliveira inclusion for every unitary on an open set
+of simple spectra off generalized circles, where minor nonnegativity
+and two-row Laplace bounds are insufficient. We also give a criterion
+for one-sided permutation weights, a polynomial formulation for two
+variable eigenvalues, and an explicit stability radius for independent
+conjugate splittings of real spectra.
 \end{abstract}
 \maketitle
 
@@ -118,6 +122,21 @@ orthogonal lifting for $n\ge6$. The remaining order is the subject of
 \cite[Remark 6.1(ii), p.~20]{Petkov}. Part (i) of that remark concerns
 three-outcome positive operator valued measures; Heddon \cite{Heddon}
 treats its $k=4$ case.
+
+Wu and Peng \cite{WuPeng} (December~11, 2026) previously obtained the
+five-minor separation in every order $n\ge5$, including the same
+unitary witness of value $27/25$, together with the sharp orthogonal
+minimum one for Tao's 45 zero positions, the circulant maximum, and
+the strict upper bound below $5/4$; they also proved the Marcus--de
+Oliveira inclusion for one-sided multiplicity partitions $(r,s,1)$ and
+for interior-point spectra near a given relative unitary. Here we give
+a self-contained development of the Clifford odd-intersection method
+allowing mixed minor orders, establish an explicit numerical gap
+$\max_{\UU(5)}W\le 5/4-1/648$ (Proposition~\ref{strict}), classify all
+$17\,200$ maximal parity families in order five into eleven orbits
+(Section~\ref{orbits}), and prove the spectral-neighborhood inclusion
+around the explicit pair \eqref{example} for \emph{every} relative
+unitary (Theorem~\ref{polygon}).
 
 \begin{theorem}\label{main}
 For every $n\ge5$ there is a unitary matrix with no vanishing minors
@@ -292,6 +311,10 @@ On $\UU(6)$ one has $F+4\tri=5$. In particular,
  \max_{\UU(6)}\tri=\frac54.
 \]
 \end{theorem}
+Under the simultaneous ordering $(5,0,1,4,3,2)$, the functionals $F$
+and $4\tri$ coincide with $Z$ and $D$ in Wu and Peng \cite{WuPeng},
+where the identity $Z+D=5$ on $\UU(6)$ yields the same real and
+unitary extrema.
 \begin{proof}
 The intersection sum of any two triples in \eqref{triples} is three.
 For two first terms this follows from \eqref{defw}. For two second
@@ -354,6 +377,10 @@ the two determinants transform as a two-vector and the other nine
 are unchanged. Apply the contraction bound to the six remaining
 columns. A padded Tao matrix with a nontrivial rotation of those two
 columns attains $5/4$ with both split terms positive.
+
+Wu and Peng \cite{WuPeng} proved $27/25\le\max_{V\in\UU(5)}W(V)<5/4$
+and determined the exact maximum over circulant unitaries. The next
+proposition establishes an explicit numerical gap below $5/4$.
 
 \begin{prop}\label{strict}
 The order-five maximum satisfies
@@ -1680,6 +1707,12 @@ a four-parameter family}, J. Lond. Math. Soc. (2) \textbf{85}
 \bibitem{Tao}
 T.~Tao, \emph{Fuglede's conjecture is false in 5 and higher
 dimensions}, Math. Res. Lett. \textbf{11} (2004), 251--258.
+
+\bibitem{WuPeng}
+Peiwei Wu and Qian Peng, \emph{Clifford Obstructions to Orthogonal
+Squared-Minor Lifting and Nested Pl\"ucker Couplings for the
+Marcus--de Oliveira Conjecture}, preprint, December 11, 2026,
+\href{https://doi.org/10.5281/zenodo.25078398}{doi:10.5281/zenodo.25078398}.
 
 \bibitem{Zheng}
 Dongzhe (Denzel) Zheng, \emph{The Marcus--de Oliveira conjecture for $n=4$},

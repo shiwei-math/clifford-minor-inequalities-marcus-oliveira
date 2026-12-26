@@ -2,7 +2,7 @@
 
 **Shiwei Chen** | Nanjing Tech University, Nanjing 211816, China
 
-[ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X) | [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) | December 22, 2026
+[ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X) | [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) | December 22, 2026 (revised December 26, 2026)
 
 [Read the paper](main.pdf) | [LaTeX source](main.tex) | [Exact verifier](verify_certificates.py) | [Citation](CITATION.cff) | [Lean 4 certificate](lean/LEAN_SCOPE.md) | [Zenodo DOI 10.5281/zenodo.25518146](https://doi.org/10.5281/zenodo.25518146)
 
@@ -12,6 +12,8 @@ matrix, yet attain **27/25** on a unitary of order five. This disproves
 and answers [Petkov's Remark 6.1(ii)](https://hexagonmath.org/pdf/2612.01995v1).
 In order six the same Clifford argument proves Eriksson's Conjecture 6.2:
 the orthogonal minimum over Tao's 45 zero positions is exactly one.
+
+**Prior work attribution.** [Peiwei Wu and Qian Peng (December 11, 2026, doi:10.5281/zenodo.25078398)](https://doi.org/10.5281/zenodo.25078398) previously obtained the five-minor separation in every order at least five (including the same unitary witness of value 27/25), the circulant maximum, the strict upper bound below 5/4, and the sharp orthogonal minimum over Tao's 45 zero positions (their $Z+D=5$ corresponds to $F+4T_6=5$ under relabeling), as well as one-sided $(r,s,1)$ and interior-point Marcus--de Oliveira results. The additional results in this repository are the explicit numerical gap $\max_{U(5)} W \le 5/4 - 1/648$, the complete 11-orbit classification of all 17,200 maximal parity families in order five, the open spectral-neighborhood inclusion around (E) valid for every relative unitary, and the 142-theorem Lean 4.34.1 formalization (see [lean/LEAN_SCOPE.md](lean/LEAN_SCOPE.md) for the exact formalized statements).
 
 ## Reading guide
 
